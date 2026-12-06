@@ -40,6 +40,7 @@ public class MainApp extends Application {
     private Label maxBreakValue;
     private Label maxBreakDateLabel;
     private Label heroesValue;
+    private Label recentHeroesValue;
 
     private VBox verdictCard;
     private Label verdictTitle;
@@ -74,12 +75,8 @@ public class MainApp extends Application {
         // Stats grid (2x2)
         GridPane statsGrid = buildStatsGrid();
 
-        // Top heroes card
-        heroesValue = new Label("—");
-        heroesValue.setWrapText(true);
-        heroesValue.getStyleClass().add("stat-value");
-        heroesValue.setStyle("-fx-font-size: 16px;");
-        VBox heroesCard = createCard("ЛЮБИМЫЕ ГЕРОИ (TOP-3)", heroesValue, null);
+        // Heroes grid (1x2: all time & last 50 matches)
+        GridPane heroesGrid = buildHeroesGrid();
 
         // Verdict card
         verdictTitle = new Label("Ожидание проверки");
@@ -99,9 +96,9 @@ public class MainApp extends Application {
         HBox footer = new HBox(statusLabel);
         footer.setAlignment(Pos.CENTER_LEFT);
 
-        root.getChildren().addAll(header, searchBox, errorBanner, statsGrid, heroesCard, verdictCard, spacer, footer);
+        root.getChildren().addAll(header, searchBox, errorBanner, statsGrid, heroesGrid, verdictCard, spacer, footer);
 
-        Scene scene = new Scene(root, 580, 600);
+        Scene scene = new Scene(root, 620, 620);
         var cssUrl = getClass().getResource("/styles.css");
         if (cssUrl != null) {
             scene.getStylesheets().add(cssUrl.toExternalForm());
@@ -189,6 +186,33 @@ public class MainApp extends Application {
         return grid;
     }
 
+    private GridPane buildHeroesGrid() {
+        GridPane grid = new GridPane();
+        grid.setHgap(12);
+
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(50);
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(50);
+        grid.getColumnConstraints().addAll(col1, col2);
+
+        heroesValue = new Label("—");
+        heroesValue.setWrapText(true);
+        heroesValue.getStyleClass().add("stat-value");
+        heroesValue.setStyle("-fx-font-size: 15px;");
+        VBox allHeroesCard = createCard("ЛЮБИМЫЕ ГЕРОИ (ВСЕГО)", heroesValue, null);
+
+        recentHeroesValue = new Label("—");
+        recentHeroesValue.setWrapText(true);
+        recentHeroesValue.getStyleClass().add("stat-value");
+        recentHeroesValue.setStyle("-fx-font-size: 15px;");
+        VBox recentHeroesCard = createCard("ЗА ПОСЛЕДНИЕ 50 МАТЧЕЙ", recentHeroesValue, null);
+
+        grid.add(allHeroesCard, 0, 0);
+        grid.add(recentHeroesCard, 1, 0);
+        return grid;
+    }
+
     private VBox createCard(String title, Label valueLabel, Label subLabel) {
         Label titleLbl = new Label(title);
         titleLbl.getStyleClass().add("stat-label");
@@ -245,6 +269,9 @@ public class MainApp extends Application {
 
         String heroes = stats.topHeroes().isBlank() ? "Нет данных" : stats.topHeroes();
         heroesValue.setText(heroes);
+
+        String recentHeroes = stats.recentTopHeroes().isBlank() ? "Нет данных" : stats.recentTopHeroes();
+        recentHeroesValue.setText(recentHeroes);
 
         updateVerdict(stats);
         statusLabel.setText("Профиль " + accountId + " успешно загружен");

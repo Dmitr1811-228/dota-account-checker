@@ -17,12 +17,24 @@ class OpenDotaServiceTest {
     private OpenDotaService stubService(Map<String, String> responses) {
         return new OpenDotaService() {
             @Override
-            protected JsonElement fetchJson(String endpoint) {
-                String json = responses.get(endpoint);
-                if (json == null) {
-                    throw new IllegalStateException("Unexpected endpoint: " + endpoint);
+            protected JsonElement fetchRawJson(String url) {
+                if (url.endsWith("/api/heroes")) {
+                    return JsonParser.parseString("""
+                            [
+                              {"id": 1, "localized_name": "Anti-Mage"},
+                              {"id": 17, "localized_name": "Storm Spirit"},
+                              {"id": 22, "localized_name": "Zeus"},
+                              {"id": 74, "localized_name": "Invoker"},
+                              {"id": 106, "localized_name": "Ember Spirit"}
+                            ]
+                            """);
                 }
-                return JsonParser.parseString(json);
+                for (Map.Entry<String, String> entry : responses.entrySet()) {
+                    if (url.endsWith(entry.getKey())) {
+                        return JsonParser.parseString(entry.getValue());
+                    }
+                }
+                throw new IllegalStateException("Unexpected URL: " + url);
             }
         };
     }
@@ -55,7 +67,7 @@ class OpenDotaServiceTest {
     }
 
     @Test
-    void getStatsCalculatesWinratesHeroesAndMaxBreak() throws Exception {
+    void getStatsCalculatesWinratesHeroNamesRecentTopHeroesAndMaxBreak() throws Exception {
         long t3 = 1700000000L + 10L * 86400L; // +10 days
         long t2 = 1700000000L;
         long t1 = 1700000000L - 2L * 86400L;  // 2 days before t2
@@ -74,19 +86,23 @@ class OpenDotaServiceTest {
                         """,
                 "123456789/heroes", """
                         [
-                          {"hero_id": 1},
-                          {"hero_id": 22},
                           {"hero_id": 74},
-                          {"hero_id": 99}
+                          {"hero_id": 17},
+                          {"hero_id": 106},
+                          {"hero_id": 1}
                         ]
                         """,
                 "123456789/matches", String.format("""
                         [
-                          {"start_time": %d},
-                          {"start_time": %d},
-                          {"start_time": %d}
+                          {"start_time": %d, "hero_id": 74},
+                          {"start_time": %d, "hero_id": 74},
+                          {"start_time": %d, "hero_id": 17},
+                          {"start_time": %d, "hero_id": 106},
+                          {"start_time": %d, "hero_id": 17},
+                          {"start_time": %d, "hero_id": 74},
+                          {"start_time": %d, "hero_id": 22}
                         ]
-                        """, t3, t2, t1)
+                        """, t3, t2, t1, t1, t1, t1, t1)
         ));
 
         PlayerStats stats = service.getStats("123456789");
@@ -94,7 +110,8 @@ class OpenDotaServiceTest {
         assertEquals(100, stats.totalGames());
         assertEquals(60.0, stats.totalWinrate(), 0.001);
         assertEquals(50.0, stats.recentWinrate(), 0.001);
-        assertEquals("HeroID: 1 HeroID: 22 HeroID: 74", stats.topHeroes());
+        assertEquals("Invoker, Storm Spirit, Ember Spirit", stats.topHeroes());
+        assertEquals("Invoker (3), Storm Spirit (2), Zeus (1)", stats.recentTopHeroes());
         assertEquals(10, stats.maxBreakDays());
 
         String expectedDate = Instant.ofEpochSecond(t3)
@@ -120,6 +137,7 @@ class OpenDotaServiceTest {
         assertEquals(0.0, stats.totalWinrate(), 0.001);
         assertEquals(0.0, stats.recentWinrate(), 0.001);
         assertEquals("", stats.topHeroes());
+        assertEquals("", stats.recentTopHeroes());
         assertEquals(0, stats.maxBreakDays());
         assertEquals("Н/Д", stats.maxBreakDate());
     }
