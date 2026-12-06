@@ -5,6 +5,7 @@ public record PlayerStats(
         double totalWinrate,
         double recentWinrate,
         String topHeroes,
+        String recentTopHeroes,
         int maxBreakDays,
         String maxBreakDate
 ) {}
