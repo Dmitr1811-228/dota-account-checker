@@ -1,7 +1,13 @@
 target/
+logs/
+*.log
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
+logs/
+*.log
 !**/src/test/**/target/
+logs/
+*.log
 .kotlin
 
 ### IntelliJ IDEA ###
