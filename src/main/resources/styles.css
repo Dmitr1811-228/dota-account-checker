@@ -1,0 +1,147 @@
+.root {
+    -fx-background-color: #0d1117;
+    -fx-font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+}
+
+.header-title {
+    -fx-text-fill: #f0f6fc;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #8b949e;
+    -fx-font-size: 12px;
+}
+
+.accent-badge {
+    -fx-background-color: #e53e3e;
+    -fx-background-radius: 6px;
+    -fx-padding: 4px 8px;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.search-box {
+    -fx-background-color: #161b22;
+    -fx-background-radius: 10px;
+    -fx-border-color: #30363d;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 12px;
+}
+
+.search-field {
+    -fx-background-color: #0d1117;
+    -fx-text-fill: #f0f6fc;
+    -fx-prompt-text-fill: #6e7681;
+    -fx-border-color: #30363d;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 9px 12px;
+    -fx-font-size: 13px;
+}
+
+.search-field:focused {
+    -fx-border-color: #e53e3e;
+}
+
+.primary-button {
+    -fx-background-color: #e53e3e;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 9px 20px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #f56565;
+}
+
+.primary-button:pressed {
+    -fx-background-color: #c53030;
+}
+
+.primary-button:disabled {
+    -fx-background-color: #4a2424;
+    -fx-text-fill: #9ca3af;
+}
+
+.stat-card {
+    -fx-background-color: #161b22;
+    -fx-background-radius: 10px;
+    -fx-border-color: #30363d;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 14px 16px;
+}
+
+.stat-label {
+    -fx-text-fill: #8b949e;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.stat-value {
+    -fx-text-fill: #f0f6fc;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.stat-sub {
+    -fx-text-fill: #6e7681;
+    -fx-font-size: 11px;
+}
+
+.stat-good {
+    -fx-text-fill: #3fb950;
+}
+
+.stat-warn {
+    -fx-text-fill: #d29922;
+}
+
+.stat-bad {
+    -fx-text-fill: #f85149;
+}
+
+.error-banner {
+    -fx-background-color: rgba(248, 81, 73, 0.12);
+    -fx-border-color: #f85149;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 14px;
+}
+
+.error-text {
+    -fx-text-fill: #ff7b72;
+    -fx-font-size: 13px;
+}
+
+.verdict-card-ok {
+    -fx-background-color: rgba(63, 185, 80, 0.10);
+    -fx-border-color: #2ea043;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 12px 16px;
+}
+
+.verdict-card-warn {
+    -fx-background-color: rgba(210, 153, 34, 0.12);
+    -fx-border-color: #d29922;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 12px 16px;
+}
+
+.footer-text {
+    -fx-text-fill: #6e7681;
+    -fx-font-size: 11px;
+}
+
+.progress-indicator {
+    -fx-progress-color: #e53e3e;
+}
